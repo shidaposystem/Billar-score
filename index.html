@@ -209,8 +209,27 @@ body[data-tv="on"]:is([data-tv-margin="3"], [data-tv-margin="6"]) .shell {
 .dialog details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
 .dialog summary { cursor: pointer; font-weight: 750; }
 .dialog li { margin-bottom: 5px; }
-</style><meta name="description" content="Billar Score para iPad: jugadores, bolas, historial y ranking; archivo independiente."></head><body data-theme="green"><div id="screenFrame"><div class="shell" id="scoreShell"><header class="top"><div class="brand"><b>●</b> BILLAR SCORE</div><div class="top-actions"><button type="button" id="tvToggle" aria-pressed="false">Modo TV</button><button type="button" id="fitToggle" aria-pressed="false">Ajustar a pantalla</button><button id="playersBtn">Jugadores</button><button id="activityBtn">Lectura del juego</button><button id="settingsBtn">⚙ Ajustes</button></div></header><div class="layout"><section class="panel scoreboard"><div class="section-head"><h2>Marcador</h2><span class="pill" id="roundLabel">Partida 1</span></div><div class="match-status"><div class="series-status"><strong id="seriesGoal">Serie</strong><span id="seriesStanding"></span></div><div class="clock-readout"><span>Hora</span><time id="wallClock"></time></div></div><div class="active-card"><div><div class="muted">JUGADOR SELECCIONADO</div><div class="name" id="activeName"></div><div class="muted" id="activeWins"></div><div class="smallballs" id="activeBalls"></div></div><div style="text-align:right"><div class="bigscore" id="activeScore">0</div><div class="muted">PUNTOS</div></div></div><div class="players" id="players"></div></section><section class="panel controls"><div class="section-head"><h2>Bolas</h2><span class="hidden" id="remain"></span><div class="next-ball" role="status" aria-atomic="true"><span id="nextBallLabel">Siguiente bola</span><div class="next-ball-frame" id="nextBallFrame"><div class="ball" id="nextBall"><span id="nextBallNumber"></span></div></div></div><div class="stats"><div class="stat"><strong id="totalPoints">0</strong><small>de 120 puntos</small></div><div class="stat"><strong id="ballsLeft">15</strong><small>bolas restantes</small></div></div></div><div class="ballgrid" id="balls"></div><div class="actions"><button id="undo">↶ Deshacer</button><button class="primary" id="finish">Terminar juego</button></div><p class="notice">Cada bola vale su número. Solo se puede registrar una vez. Se guarda cada movimiento automáticamente.</p></section></div></div></div><div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="dialog"><h2 id="dialogTitle"></h2><div id="dialogBody"></div><div class="buttons" id="dialogButtons"></div></div></div><script>
-'use strict';const OLD='billar-score-v1',KEY='billar-score-ipad-v2';const TV_KEY='billar-score-tv';const MAX_PLAYERS=4;const $=id=>document.getElementById(id);const color=['#e9c22c','#2365bd','#c9363e','#7541a7','#ee822a','#278850','#8c432d','#181b20','#e9c22c','#2365bd','#c9363e','#7541a7','#ee822a','#278850','#8c432d'];const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);const defaults=()=>({version:2,profiles:Array.from({length:3},(_,i)=>({id:uid(),name:'Jugador '+(i+1)})),selected:[],active:0,balls:[],moves:[],wins:{},results:[],round:1,theme:'green',sound:true,sessionStarted:false});let s;try{s=JSON.parse(localStorage.getItem(KEY))||null}catch{}if(!s){s=defaults();s.selected=s.profiles.map(p=>p.id);try{const o=JSON.parse(localStorage.getItem(OLD)||'null');if(o){const n=Math.max(2,Math.min(4,Number(o.count)||3));s.profiles=Array.from({length:Math.max(n,4)},(_,i)=>({id:uid(),name:String(o.names?.[i]||'Jugador '+(i+1))}));s.selected=s.profiles.slice(0,n).map(p=>p.id);s.active=Math.min(n-1,Number(o.active)||0);s.wins=Object.fromEntries(s.profiles.map((p,i)=>[p.id,Number(o.wins?.[i])||0]));s.balls=(o.history||[]).filter(x=>x.n>=1&&x.n<=15).map(x=>({n:x.n,id:s.selected[x.player]||s.selected[0]}));s.moves=[...s.balls];s.sessionStarted=s.balls.length>0}}catch{}}function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{alert('No se pudo guardar. Comprueba el espacio disponible.')}}function profile(id){return s.profiles.find(p=>p.id===id)}function name(id){return profile(id)?.name||'Jugador'}function score(id){return s.balls.filter(b=>b.id===id).reduce((a,b)=>a+b.n,0)}function ballsOf(id){return s.balls.filter(b=>b.id===id).map(b=>b.n)}function current(){return s.selected[Math.min(s.active,s.selected.length-1)]}function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function mini(n){return `<span class="mini" style="--ball-color:${color[n-1]}" title="Bola ${n}">${n}</span>`}function render(){document.body.dataset.theme=s.theme;renderWallClock();renderSeries();const id=current();$('activeName').textContent=name(id);$('activeWins').textContent=(s.wins[id]||0)+' victorias en esta sesión';$('activeScore').textContent=score(id);$('activeBalls').innerHTML=ballsOf(id).map(mini).join('');$('roundLabel').textContent='Partida '+s.round;const ps=$('players');
+
+.live-reading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px 16px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  background: var(--bg);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  font-size: clamp(13px, 1.5vw, 21px);
+}
+.live-reading strong { margin-inline-end: 6px; color: var(--accent); }
+#liveReading { color: var(--text); }
+#latestPlay:empty { display: none; }
+</style><meta name="description" content="Billar Score para iPad: jugadores, bolas, historial y ranking; archivo independiente."></head><body data-theme="green"><div id="screenFrame"><div class="shell" id="scoreShell"><header class="top"><div class="brand"><b>●</b> BILLAR SCORE</div><div class="top-actions"><button type="button" id="tvToggle" aria-pressed="false">Modo TV</button><button type="button" id="fitToggle" aria-pressed="false">Ajustar a pantalla</button><button id="playersBtn">Jugadores</button><button id="activityBtn">Lectura del juego</button><button id="settingsBtn">⚙ Ajustes</button></div></header><div class="layout"><section class="panel scoreboard"><div class="section-head"><h2>Marcador</h2><span class="pill" id="roundLabel">Partida 1</span></div><div class="match-status"><div class="series-status"><strong id="seriesGoal">Serie</strong><span id="seriesStanding"></span></div><div class="clock-readout"><span>Hora</span><time id="wallClock"></time></div></div><div class="active-card"><div><div class="muted">JUGADOR SELECCIONADO</div><div class="name" id="activeName"></div><div class="muted" id="activeWins"></div><div class="smallballs" id="activeBalls"></div></div><div style="text-align:right"><div class="bigscore" id="activeScore">0</div><div class="muted">PUNTOS</div></div></div><div class="players" id="players"></div></section><section class="panel controls"><div class="section-head"><h2>Bolas</h2><span class="hidden" id="remain"></span><div class="next-ball" role="status" aria-atomic="true"><span id="nextBallLabel">Siguiente bola</span><div class="next-ball-frame" id="nextBallFrame"><div class="ball" id="nextBall"><span id="nextBallNumber"></span></div></div></div><div class="stats"><div class="stat"><strong id="totalPoints">0</strong><small>de 120 puntos</small></div><div class="stat"><strong id="ballsLeft">15</strong><small>bolas restantes</small></div></div></div><div class="ballgrid" id="balls"></div><div class="actions"><button id="undo">↶ Deshacer</button><button class="primary" id="finish">Terminar juego</button></div><div class="live-reading"><div><strong>En juego</strong> <span id="liveReading"></span></div><span id="latestPlay"></span></div></section></div></div></div><div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="dialog"><h2 id="dialogTitle"></h2><div id="dialogBody"></div><div class="buttons" id="dialogButtons"></div></div></div><script>
+'use strict';const OLD='billar-score-v1',KEY='billar-score-ipad-v2';const TV_KEY='billar-score-tv';const MAX_PLAYERS=4;const $=id=>document.getElementById(id);const color=['#e9c22c','#2365bd','#c9363e','#7541a7','#ee822a','#278850','#8c432d','#181b20','#e9c22c','#2365bd','#c9363e','#7541a7','#ee822a','#278850','#8c432d'];const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);const defaults=()=>({version:2,profiles:Array.from({length:3},(_,i)=>({id:uid(),name:'Jugador '+(i+1)})),selected:[],active:0,balls:[],moves:[],wins:{},results:[],round:1,theme:'green',sound:true,sessionStarted:false});let s;try{s=JSON.parse(localStorage.getItem(KEY))||null}catch{}if(!s){s=defaults();s.selected=s.profiles.map(p=>p.id);try{const o=JSON.parse(localStorage.getItem(OLD)||'null');if(o){const n=Math.max(2,Math.min(4,Number(o.count)||3));s.profiles=Array.from({length:Math.max(n,4)},(_,i)=>({id:uid(),name:String(o.names?.[i]||'Jugador '+(i+1))}));s.selected=s.profiles.slice(0,n).map(p=>p.id);s.active=Math.min(n-1,Number(o.active)||0);s.wins=Object.fromEntries(s.profiles.map((p,i)=>[p.id,Number(o.wins?.[i])||0]));s.balls=(o.history||[]).filter(x=>x.n>=1&&x.n<=15).map(x=>({n:x.n,id:s.selected[x.player]||s.selected[0]}));s.moves=[...s.balls];s.sessionStarted=s.balls.length>0}}catch{}}function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{alert('No se pudo guardar. Comprueba el espacio disponible.')}}function profile(id){return s.profiles.find(p=>p.id===id)}function name(id){return profile(id)?.name||'Jugador'}function score(id){return s.balls.filter(b=>b.id===id).reduce((a,b)=>a+b.n,0)}function ballsOf(id){return s.balls.filter(b=>b.id===id).map(b=>b.n)}function current(){return s.selected[Math.min(s.active,s.selected.length-1)]}function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function mini(n){return `<span class="mini" style="--ball-color:${color[n-1]}" title="Bola ${n}">${n}</span>`}function render(){document.body.dataset.theme=s.theme;renderWallClock();renderSeries();renderLiveReading();const id=current();$('activeName').textContent=name(id);$('activeWins').textContent=(s.wins[id]||0)+' victorias en esta sesión';$('activeScore').textContent=score(id);$('activeBalls').innerHTML=ballsOf(id).map(mini).join('');$('roundLabel').textContent='Partida '+s.round;const ps=$('players');
   ps.dataset.playerCount = String(s.selected.length);
   ps.style.setProperty('--player-columns', Math.min(s.selected.length, MAX_PLAYERS));
   ps.replaceChildren();s.selected.forEach((pid,i)=>{const b=document.createElement('button');b.className='player'+(i===s.active?' selected':'');b.setAttribute('aria-pressed',String(i===s.active));const wins=s.wins[pid]||0;b.innerHTML=`<span class="tv-turn" aria-hidden="true">EN TURNO</span><div class="pname">${esc(name(pid))}</div><div class="pmeta"><span class="pscore">${score(pid)}</span><span class="pill">${wins} victorias</span><span class="tv-wins">${wins} ${wins===1?"partida ganada":"partidas ganadas"}</span></div><div class="pballs">${ballsOf(pid).map(mini).join('')}</div>`;b.onclick=()=>{s.active=i;save();render()};ps.append(b)});const total=s.balls.reduce((a,b)=>a+b.n,0);$('totalPoints').textContent=total;$('ballsLeft').textContent=15-s.balls.length;$('remain').textContent=(15-s.balls.length)+'/15';const usedBalls = new Set(s.balls.map(ball => ball.n));
@@ -263,7 +282,7 @@ function renderSeries() {
   $('seriesStanding').textContent = detail;
 }
 
-function gameReading(players) {
+function gameReading(players, includeRemaining = true) {
   const sorted = [...players].sort((a, b) => b.points - a.points);
   const [first, second] = sorted;
   if (!first?.points) return 'Aún no hay puntos registrados en esta partida.';
@@ -274,9 +293,19 @@ function gameReading(players) {
   const gap = first.points - (second?.points || 0);
   const remaining = 120 - players.reduce((sum, player) => sum + player.points, 0);
   const lead = first.name + ' va adelante por ' + gap + (gap === 1 ? ' punto.' : ' puntos.');
-  if (!remaining) return lead;
+  if (!includeRemaining || !remaining) return lead;
   if (gap > remaining) return lead + ' La ventaja supera los puntos que quedan en la mesa.';
   return lead + ' Quedan ' + remaining + ' puntos en la mesa.';
+}
+
+function renderLiveReading() {
+  const latest = s.balls[s.balls.length - 1];
+  $('liveReading').textContent = latest
+    ? gameReading(currentStandings(), false)
+    : 'Esperando la primera bola.';
+  $('latestPlay').textContent = latest
+    ? 'Última jugada · ' + name(latest.id) + ' · bola ' + latest.n
+    : '';
 }
 
 function activityDialog() {
@@ -369,5 +398,34 @@ if (typeof ResizeObserver !== 'undefined') {
 }
 updateTvMode();
 
-let wake=null;async function wakeLock(){try{if('wakeLock'in navigator&&!wake)wake=await navigator.wakeLock.request('screen')}catch{}}document.addEventListener('visibilitychange',()=>{if(!document.hidden)wakeLock()});document.addEventListener('pointerdown',()=>wakeLock(),{once:true});if('serviceWorker'in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});render();if(s.sessionStarted&&s.balls.length){dialog('Partida sin terminar',`<p>Hay una partida guardada con ${s.balls.length} bolas registradas. ¿Quieres continuar donde te quedaste?</p>`,[{label:'Nueva partida',action:()=>{resetRound()}},{label:'Continuar',primary:true}])}
+let screenLock = null;
+let screenLockPending = false;
+
+async function keepScreenAwake() {
+  if (!navigator.wakeLock || document.hidden || screenLockPending) return;
+  if (screenLock && !screenLock.released) return;
+
+  screenLockPending = true;
+  try {
+    const lock = await navigator.wakeLock.request('screen');
+    if (document.hidden || lock.released) {
+      if (!lock.released) await lock.release();
+      return;
+    }
+    screenLock = lock;
+    lock.addEventListener('release', () => {
+      if (screenLock === lock) screenLock = null;
+    }, {once: true});
+  } catch {
+    // Retry on the next interaction or when the app is shown again.
+  } finally {
+    screenLockPending = false;
+  }
+}
+
+document.addEventListener('visibilitychange', keepScreenAwake);
+document.addEventListener('pointerup', keepScreenAwake);
+window.addEventListener('pageshow', keepScreenAwake);
+keepScreenAwake();
+if('serviceWorker'in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});render();if(s.sessionStarted&&s.balls.length){dialog('Partida sin terminar',`<p>Hay una partida guardada con ${s.balls.length} bolas registradas. ¿Quieres continuar donde te quedaste?</p>`,[{label:'Nueva partida',action:()=>{resetRound()}},{label:'Continuar',primary:true}])}
 </script></body></html>
