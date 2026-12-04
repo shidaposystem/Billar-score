@@ -1,101 +1,374 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10231b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Billar Score"><title>Billar Score · Nueva versión</title><style>
 :root{--bg:#07130f;--surface:#152b21;--surface2:#203d2e;--line:#385c48;--accent:#a8e0a7;--text:#f1fff4;--muted:#b4cbbd;--gold:#ffd879}body[data-theme=gold]{--bg:#11100d;--surface:#27241c;--surface2:#383124;--line:#685638;--accent:#f0d28c;--text:#fff8e8;--muted:#d2c7af}body[data-theme=blue]{--bg:#08121f;--surface:#15263b;--surface2:#203a55;--line:#395875;--accent:#9fd4ff;--text:#f2f9ff;--muted:#b6cde0}*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:13px;background:var(--surface2);color:var(--text);padding:12px 14px;font-weight:700;touch-action:manipulation}button:disabled{opacity:.35;cursor:not-allowed}.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}.shell{max-width:1320px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.brand{font-weight:900;font-size:clamp(20px,3vw,28px);letter-spacing:.04em}.brand b{color:var(--accent)}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.top-actions button{padding:9px 13px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);gap:18px}.panel{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:18px;min-width:0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section-head h2{margin:0;font-size:18px}.muted{color:var(--muted);font-size:13px}.active-card{border:2px solid var(--accent);background:var(--surface2);border-radius:19px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:14px}.active-card .name{font-size:clamp(19px,3vw,28px);font-weight:850}.active-card .bigscore{font-size:clamp(42px,6vw,70px);font-weight:900;line-height:1}.active-card .smallballs{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.mini{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;font-size:11px;font-weight:900;background:#fff;color:#171717;border:3px solid var(--ball-color,#777)}.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:48vh;overflow:auto}.player{padding:12px;text-align:left;min-width:0}.player.selected{border:2px solid var(--accent)}.player .pname{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.player .pmeta{display:flex;justify-content:space-between;align-items:center;margin-top:5px}.player .pscore{font-size:28px;font-weight:850}.player .pballs{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;min-height:25px}.ballgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.ballbtn{padding:9px 3px 7px;min-width:0;background:var(--surface2)}.ballbtn.used{opacity:.38}.ball{width:min(70px,100%);aspect-ratio:1;border-radius:50%;margin:auto auto 5px;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 29% 24%,#ffffffaa,transparent 29%),var(--ball-color);box-shadow:inset -7px -9px 13px #0006,0 3px 8px #0005;border:2px solid #ffffffaa}.ball.stripe{background:linear-gradient(to bottom,#fff 0 23%,var(--ball-color) 23% 76%,#fff 76%)}.ball span{background:#fff;color:#151515;border-radius:50%;width:46%;height:46%;display:grid;place-items:center;font-weight:900;font-size:clamp(12px,1.8vw,19px);box-shadow:0 0 2px #0005}.ballbtn small{font-size:11px;color:var(--muted)}.actions{display:flex;gap:10px;margin-top:16px}.actions button{flex:1}.stats{display:flex;justify-content:space-between;gap:10px;margin-bottom:15px}.stat{background:var(--surface2);border-radius:12px;padding:10px;flex:1;text-align:center}.stat strong{display:block;font-size:20px}.stat small{color:var(--muted)}.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.overlay.show{display:flex}.dialog{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;width:min(100%,600px);max-height:88vh;overflow:auto}.dialog h2{margin:0 0 14px}.dialog p{color:var(--muted);line-height:1.5}.dialog .buttons{display:flex;gap:9px;justify-content:flex-end;margin-top:17px;flex-wrap:wrap}.field{display:grid;gap:5px;margin:11px 0}.field input,.field select{width:100%;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:10px;padding:11px}.listrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}.listrow:last-child{border:0}.listrow button{padding:6px 9px}.pill{border-radius:50px;padding:5px 9px;background:var(--surface2);color:var(--muted);font-size:12px}.notice{font-size:12px;color:var(--muted);margin-top:14px}.hidden{display:none!important}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media(max-width:760px){.layout{grid-template-columns:1fr}.players{max-height:none}.shell{padding:12px}.panel{padding:13px}.ballgrid{gap:6px}.ballbtn{padding:6px 2px}.top-actions button{font-size:12px}}@media(min-width:1000px) and (orientation:landscape){.players{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(prefers-reduced-motion:no-preference){button{transition:transform .12s,background .2s}button:active{transform:scale(.96)}}
 
-/* Modo TV: el tablero principal sigue siendo interactivo en el iPad. */
-#tvToggle { min-height: 44px; }
+/* Marcador arriba, bolas y acciones abajo en ambos modos. */
+body {
+  background: var(--bg);
+  background-image: radial-gradient(ellipse at top, var(--surface) 0%, transparent 62%);
+}
+.shell { max-width: 1440px; padding-top: calc(12px + env(safe-area-inset-top)); }
+.top {
+  min-height: 56px;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 9px; letter-spacing: .06em; }
+.brand b {
+  display: grid;
+  width: 28px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+}
+.top-actions button { min-height: 44px; }
+#tvToggle { border-color: var(--accent); }
 #tvToggle[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
-.tv-turn, .tv-wins { display: none; }
-
-body[data-tv="on"] {
-  --bg: #07100d;
-  --surface: #101c17;
-  --surface2: #1a2b23;
-  --line: #72897a;
-  --accent: #b5ff89;
-  --text: #fff;
-  --muted: #e0ede5;
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.scoreboard { padding: 0; border: 0; background: transparent; }
+.scoreboard .section-head { margin: 0 0 9px; }
+.scoreboard .pill { border: 1px solid var(--line); color: var(--text); }
+.active-card { display: none; }
+.players {
+  gap: 10px;
+  max-height: none;
+  overflow: visible;
+  grid-auto-rows: 1fr;
 }
-body[data-tv="on"] .shell { max-width: none; }
-body[data-tv="on"] .top { margin-bottom: 10px; }
-body[data-tv="on"] .layout { gap: 12px; }
-body[data-tv="on"] .panel { padding: 12px; }
-body[data-tv="on"] .active-card { display: none; }
-body[data-tv="on"] .players { gap: 10px; grid-auto-rows: 1fr; max-height: none; overflow: visible; }
-body[data-tv="on"] .player {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: clamp(150px, 24vh, 265px);
-  padding: clamp(9px, 1.25vw, 20px);
+.player {
+  display: grid;
+  grid-template-rows: 18px auto 1fr auto;
   gap: 7px;
-  border: 2px solid var(--line);
+  text-align: center;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
 }
-body[data-tv="on"] .player.selected { border-color: var(--accent); background: #203c28; }
-body[data-tv="on"] .player .pname {
-  font-size: clamp(20px, 3.1vw, 60px);
-  line-height: 1.05;
+.player.selected { border-color: var(--accent); background: var(--surface2); box-shadow: inset 0 3px var(--accent); }
+.tv-turn {
+  justify-self: center;
+  visibility: hidden;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .12em;
+}
+.selected .tv-turn { visibility: visible; }
+.player .pname {
+  font-size: var(--player-name-size, clamp(18px, 2.4vw, 30px));
+  line-height: 1.08;
   white-space: normal;
   overflow-wrap: anywhere;
 }
-body[data-tv="on"] .player .pmeta { display: grid; gap: 5px; margin: 0; }
-body[data-tv="on"] .player .pscore {
-  font-size: clamp(52px, min(9vw, 14vh), 180px);
+.player .pmeta { display: grid; align-content: end; justify-content: stretch; gap: 7px; margin: 0; }
+.player .pscore {
+  font-size: var(--player-score-size, clamp(42px, 6vw, 82px));
+  line-height: .97;
   font-variant-numeric: tabular-nums;
-  line-height: .95;
+  letter-spacing: -.045em;
 }
-body[data-tv="on"] .player .pmeta .pill { display: none; }
-body[data-tv="on"] .tv-wins {
+.player .pmeta .pill { display: none; }
+.tv-wins {
   display: block;
-  color: #ffe498;
-  font-size: clamp(13px, 1.65vw, 29px);
-  font-weight: 800;
+  border-top: 1px solid var(--line);
+  padding-top: 7px;
+  color: var(--wins, var(--gold));
+  font-size: clamp(13px, 1.55vw, 20px);
 }
-body[data-tv="on"] .tv-turn {
-  display: block;
-  visibility: hidden;
-  color: var(--accent);
-  font-size: clamp(11px, 1.3vw, 20px);
-  line-height: 1.05;
+.player .pballs { justify-content: center; min-height: 0; margin: 0; }
+.player .pballs:empty { display: none; }
+.player .mini { width: 18px; height: 18px; font-size: 9px; border-width: 2px; }
+.controls { padding: 14px; border-radius: 12px; }
+.controls .section-head { margin: 0; flex-wrap: wrap; }
+.controls .stats { margin: 0; gap: 8px; flex-wrap: wrap; }
+.controls .stat { padding: 0; background: transparent; flex: auto; }
+.controls .stat strong { display: inline; font-size: 14px; margin-right: 4px; }
+.controls .stat small { font-size: 12px; }
+.controls .ballgrid { gap: 6px; margin-top: 10px; }
+.controls .ballbtn { min-height: 44px; padding: 4px 2px; }
+.controls .ballbtn.used { opacity: .64; }
+.controls .ball { width: min(40px, 100%); margin-bottom: 2px; }
+.controls .ball span { width: 58%; height: 58%; font-size: clamp(11px, 1.5vw, 15px); line-height: 1; }
+.controls .actions { margin-top: 9px; }
+.controls .actions button { min-height: 44px; }
+.controls .notice { margin: 7px 0 0; }
+
+body[data-tv="on"] {
+  --bg: #111815;
+  --surface: #1b2520;
+  --surface2: #27372f;
+  --line: #586b61;
+  --accent: #d9be83;
+  --text: #fbf8ef;
+  --muted: #d6ded8;
+  --wins: #e4cf9e;
 }
-body[data-tv="on"] .selected .tv-turn { visibility: visible; }
-body[data-tv="on"] .pballs { min-height: 0; margin: 0; }
-body[data-tv="on"] .pballs:empty { display: none; }
-body[data-tv="on"] .pballs .mini { width: 18px; height: 18px; font-size: 9px; border-width: 2px; }
-body[data-tv="on"] .section-head { margin-bottom: 8px; }
-body[data-tv="on"] .stats { margin-bottom: 8px; }
-body[data-tv="on"] .stat { padding: 5px; }
-body[data-tv="on"] .ballgrid { gap: 5px; }
-body[data-tv="on"] .ballbtn { min-height: 44px; padding: 4px 2px; }
-body[data-tv="on"] .ball { width: min(46px, 100%); margin-bottom: 2px; }
-body[data-tv="on"] .actions { margin-top: 9px; }
-body[data-tv="on"] .actions button { min-height: 44px; }
-body[data-tv="on"] .notice { margin: 8px 0 0; }
-@media (orientation: landscape) and (min-width: 700px) {
-  body[data-tv="on"] .layout { grid-template-columns: minmax(0, 1fr) minmax(255px, 31%); }
-  body[data-tv="on"] .player:first-child:nth-last-child(2),
-  body[data-tv="on"] .player:first-child:nth-last-child(2) + .player {
-    min-height: clamp(190px, 45vh, 430px);
+body[data-tv="on"] .shell { max-width: 1800px; }
+body[data-tv="on"] .player { min-height: var(--tv-card-height, clamp(150px, 28vh, 315px)); }
+body[data-tv="on"] .player .pname { font-size: var(--tv-name-size, clamp(22px, 3vw, 52px)); }
+body[data-tv="on"] .player .pscore { font-size: var(--tv-score-size, clamp(52px, min(9.3vw, 17vh), 150px)); }
+body[data-tv="on"] .tv-wins { font-size: var(--tv-wins-size, clamp(14px, 1.72vw, 28px)); }
+
+@media (min-width: 700px) and (orientation: landscape) {
+  .players { grid-template-columns: repeat(var(--player-columns, 2), minmax(0, 1fr)); }
+  .players[data-player-count="3"] {
+    --player-name-size: clamp(21px, 2.8vw, 38px);
+    --player-score-size: clamp(46px, 7vw, 100px);
+    --tv-name-size: clamp(24px, 3.6vw, 60px);
+    --tv-score-size: clamp(58px, min(11vw, 19vh), 170px);
+    --tv-card-height: clamp(160px, 31vh, 350px);
+    --tv-wins-size: clamp(15px, 1.95vw, 30px);
   }
+  .players[data-player-count="2"] {
+    --player-name-size: clamp(24px, 3.3vw, 45px);
+    --player-score-size: clamp(50px, 8vw, 115px);
+    --tv-name-size: clamp(26px, 4.3vw, 72px);
+    --tv-score-size: clamp(64px, min(14vw, 21vh), 195px);
+    --tv-card-height: clamp(170px, 34vh, 380px);
+    --tv-wins-size: clamp(16px, 2.2vw, 34px);
+  }
+  .controls .ballgrid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .controls .actions { justify-content: flex-end; }
+  .controls .actions button { flex: 0 1 175px; }
 }
-@media (orientation: landscape) and (max-height: 550px) {
-  body[data-tv="on"] .player { min-height: 135px; }
-  body[data-tv="on"] .player .pname { font-size: clamp(18px, 2.6vw, 30px); }
-  body[data-tv="on"] .ball { width: min(33px, 100%); }
+@media (min-width: 900px) and (orientation: landscape) {
+  .controls .ballgrid { grid-template-columns: repeat(15, minmax(0, 1fr)); }
+  .controls .ballbtn small { font-size: 10px; }
 }
-</style><meta name="description" content="Billar Score para iPad: jugadores, bolas, historial y ranking; archivo independiente."></head><body data-theme="green"><div class="shell"><header class="top"><div class="brand"><b>●</b> BILLAR SCORE</div><div class="top-actions"><button type="button" id="tvToggle" aria-pressed="false">Modo TV</button><button id="playersBtn">Jugadores</button><button id="rankingBtn">Ranking</button><button id="historyBtn">Historial</button><button id="settingsBtn">⚙ Ajustes</button></div></header><div class="layout"><section class="panel"><div class="section-head"><h2>Marcador</h2><span class="pill" id="roundLabel">Partida 1</span></div><div class="active-card"><div><div class="muted">JUGADOR SELECCIONADO</div><div class="name" id="activeName"></div><div class="muted" id="activeWins"></div><div class="smallballs" id="activeBalls"></div></div><div style="text-align:right"><div class="bigscore" id="activeScore">0</div><div class="muted">PUNTOS</div></div></div><div class="section-head"><h2>Jugadores</h2><span class="muted">Toca para seleccionar el turno</span></div><div class="players" id="players"></div></section><section class="panel"><div class="section-head"><h2>Bolas disponibles</h2><span class="pill" id="remain"></span></div><div class="stats"><div class="stat"><strong id="totalPoints">0</strong><small>de 120 puntos</small></div><div class="stat"><strong id="ballsLeft">15</strong><small>bolas restantes</small></div></div><div class="ballgrid" id="balls"></div><div class="actions"><button id="undo">↶ Deshacer</button><button class="primary" id="finish">Terminar juego</button></div><p class="notice">Cada bola vale su número. Solo se puede registrar una vez. Se guarda cada movimiento automáticamente.</p></section></div></div><div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="dialog"><h2 id="dialogTitle"></h2><div id="dialogBody"></div><div class="buttons" id="dialogButtons"></div></div></div><script>
-'use strict';const OLD='billar-score-v1',KEY='billar-score-ipad-v2';const TV_KEY='billar-score-tv';const MAX_PLAYERS=4;const $=id=>document.getElementById(id);const color=['#e9c22c','#2365bd','#c9363e','#7541a7','#ee822a','#278850','#8c432d','#181b20','#e9c22c','#2365bd','#c9363e','#7541a7','#ee822a','#278850','#8c432d'];const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);const defaults=()=>({version:2,profiles:Array.from({length:3},(_,i)=>({id:uid(),name:'Jugador '+(i+1)})),selected:[],active:0,balls:[],moves:[],wins:{},results:[],round:1,theme:'green',sound:true,sessionStarted:false});let s;try{s=JSON.parse(localStorage.getItem(KEY))||null}catch{}if(!s){s=defaults();s.selected=s.profiles.map(p=>p.id);try{const o=JSON.parse(localStorage.getItem(OLD)||'null');if(o){const n=Math.max(2,Math.min(4,Number(o.count)||3));s.profiles=Array.from({length:Math.max(n,4)},(_,i)=>({id:uid(),name:String(o.names?.[i]||'Jugador '+(i+1))}));s.selected=s.profiles.slice(0,n).map(p=>p.id);s.active=Math.min(n-1,Number(o.active)||0);s.wins=Object.fromEntries(s.profiles.map((p,i)=>[p.id,Number(o.wins?.[i])||0]));s.balls=(o.history||[]).filter(x=>x.n>=1&&x.n<=15).map(x=>({n:x.n,id:s.selected[x.player]||s.selected[0]}));s.moves=[...s.balls];s.sessionStarted=s.balls.length>0}}catch{}}function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{alert('No se pudo guardar. Comprueba el espacio disponible.')}}function profile(id){return s.profiles.find(p=>p.id===id)}function name(id){return profile(id)?.name||'Jugador'}function score(id){return s.balls.filter(b=>b.id===id).reduce((a,b)=>a+b.n,0)}function ballsOf(id){return s.balls.filter(b=>b.id===id).map(b=>b.n)}function current(){return s.selected[Math.min(s.active,s.selected.length-1)]}function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function mini(n){return `<span class="mini" style="--ball-color:${color[n-1]}" title="Bola ${n}">${n}</span>`}function render(){document.body.dataset.theme=s.theme;const id=current();$('activeName').textContent=name(id);$('activeWins').textContent=(s.wins[id]||0)+' victorias en esta sesión';$('activeScore').textContent=score(id);$('activeBalls').innerHTML=ballsOf(id).map(mini).join('');$('roundLabel').textContent='Partida '+s.round;const ps=$('players');ps.replaceChildren();s.selected.forEach((pid,i)=>{const b=document.createElement('button');b.className='player'+(i===s.active?' selected':'');b.setAttribute('aria-pressed',String(i===s.active));const wins=s.wins[pid]||0;b.innerHTML=`<span class="tv-turn" aria-hidden="true">EN TURNO</span><div class="pname">${esc(name(pid))}</div><div class="pmeta"><span class="pscore">${score(pid)}</span><span class="pill">${wins} victorias</span><span class="tv-wins">${wins} ${wins===1?"partida ganada":"partidas ganadas"}</span></div><div class="pballs">${ballsOf(pid).map(mini).join('')}</div>`;b.onclick=()=>{s.active=i;save();render()};ps.append(b)});const total=s.balls.reduce((a,b)=>a+b.n,0);$('totalPoints').textContent=total;$('ballsLeft').textContent=15-s.balls.length;$('remain').textContent=(15-s.balls.length)+'/15';const bs=$('balls');bs.replaceChildren();for(let n=1;n<=15;n++){const used=s.balls.some(b=>b.n===n),b=document.createElement('button');b.className='ballbtn'+(used?' used':'');b.setAttribute('aria-label','Bola '+n+(used?', registrada, tocar para quitar':', '+n+' puntos'));b.innerHTML=`<div class="ball ${n>8?'stripe':''}" style="--ball-color:${color[n-1]}"><span>${n}</span></div><small>${used?'Tocar para quitar':'+'+n+' pts'}</small>`;b.onclick=()=>{if(used){const i=s.balls.findIndex(x=>x.n===n);if(i>=0)s.balls.splice(i,1);s.moves=s.moves.filter(x=>x.n!==n);save();render();return;}const id=current();s.balls.push({n,id});s.moves.push({n,id});s.sessionStarted=true;save();tone();render()};bs.append(b)}$('undo').disabled=!s.moves.length;$('finish').disabled=!s.balls.length}let audio;function tone(){if(!s.sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.setValueAtTime(480,audio.currentTime);osc.frequency.exponentialRampToValueAtTime(190,audio.currentTime+.075);gain.gain.setValueAtTime(.06,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.1);osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.1)}catch{}}function dialog(title,html,buttons){$('dialogTitle').textContent=title;$('dialogBody').innerHTML=html;$('dialogButtons').replaceChildren();buttons.forEach(x=>{const b=document.createElement('button');b.textContent=x.label;if(x.primary)b.className='primary';b.onclick=()=>{if(x.action)x.action();if(!x.keep)closeDialog()};$('dialogButtons').append(b)});$('overlay').classList.add('show')}function closeDialog(){$('overlay').classList.remove('show')}function confirmAction(title,msg,fn){dialog(title,`<p>${esc(msg)}</p>`,[{label:'Cancelar'},{label:'Confirmar',primary:true,action:fn}])}function resetRound(){s.balls=[];s.moves=[];s.active=0;s.round++;save();render()}$('undo').onclick=()=>{const x=s.moves.pop();if(!x)return;const idx=s.balls.findLastIndex(b=>b.n===x.n&&b.id===x.id);if(idx>=0)s.balls.splice(idx,1);save();render()};$('finish').onclick=()=>{const scores=s.selected.map(id=>({id,points:score(id)}));const max=Math.max(...scores.map(x=>x.points));const winners=scores.filter(x=>x.points===max);const label=winners.length===1?`Ganador: ${name(winners[0].id)} con ${max} puntos.`:`Empate entre ${winners.map(x=>name(x.id)).join(', ')} con ${max} puntos. No se asignará victoria.`;confirmAction('Terminar partida',label+' ¿Guardar el resultado y comenzar otra?',()=>{if(winners.length===1)s.wins[winners[0].id]=(s.wins[winners[0].id]||0)+1;s.results.unshift({date:new Date().toISOString(),round:s.round,players:s.selected.map(id=>({id,name:name(id),points:score(id),balls:ballsOf(id)})),winner:winners.length===1?winners[0].id:null});resetRound()})};function playerDialog(){const rows=s.profiles.map(p=>`<div class="listrow"><label><input type="checkbox" class="pick" value="${p.id}" ${s.selected.includes(p.id)?'checked':''}> <span>${esc(p.name)}</span></label><button class="rename" data-id="${p.id}">Editar</button></div>`).join('');dialog('Jugadores',`<p>Selecciona entre 2 y 4 jugadores. Los perfiles se guardan en este iPad.</p><div id="profileRows">${rows}</div><div class="field"><label>Nuevo jugador</label><input id="newName" maxlength="35" placeholder="Nombre"></div><button id="addProfile">+ Guardar jugador</button>`,[{label:'Cerrar'},{label:'Aplicar selección',primary:true,keep:true,action:()=>{const ids=[...document.querySelectorAll('.pick:checked')].map(x=>x.value);if(ids.length<2||ids.length>MAX_PLAYERS){alert('Selecciona de 2 a 4 jugadores.');return}const apply=()=>{s.selected=ids;s.active=0;s.balls=[];s.moves=[];s.round=1;s.wins=Object.fromEntries(ids.map(id=>[id,0]));s.sessionStarted=false;save();closeDialog();render()};if(s.balls.length||s.results.length)confirmAction('Nueva sesión','Cambiar jugadores inicia una sesión nueva y reinicia las victorias. El ranking histórico se conserva.',apply);else apply()}}]);$('addProfile').onclick=()=>{const n=$('newName').value.trim();if(!n)return;if(s.profiles.length>=60){alert('Máximo 60 perfiles guardados.');return}s.profiles.push({id:uid(),name:n});save();playerDialog()};document.querySelectorAll('.rename').forEach(b=>b.onclick=()=>{const p=profile(b.dataset.id);const n=prompt('Nombre del jugador',p.name);if(n?.trim()){p.name=n.trim().slice(0,35);save();playerDialog();render()}})}$('playersBtn').onclick=playerDialog;function historyDialog(){const rows=s.results.slice(0,100).map(r=>`<div class="listrow"><div><strong>Partida ${r.round} · ${new Date(r.date).toLocaleDateString('es-MX')}</strong><div class="muted">${r.winner?'Ganó '+esc(r.players.find(p=>p.id===r.winner)?.name||'Jugador'):'Empate'} · ${r.players.map(p=>esc(p.name)+' '+p.points).join(' · ')}</div></div></div>`).join('');dialog('Historial de partidas',rows||'<p>Aún no hay partidas terminadas.</p>',[{label:'Cerrar'}])}$('historyBtn').onclick=historyDialog;function rankingDialog(){const map=new Map();s.results.forEach(r=>r.players.forEach(p=>{const o=map.get(p.id)||{name:p.name,played:0,wins:0,points:0};o.played++;o.points+=p.points;if(r.winner===p.id)o.wins++;map.set(p.id,o)}));const rows=[...map.values()].sort((a,b)=>b.wins-a.wins||b.points-a.points).map((p,i)=>`<div class="listrow"><div><strong>${i+1}. ${esc(p.name)}</strong><div class="muted">${p.played} juegos · ${p.points} puntos · ${p.played?Math.round(p.wins/p.played*100):0}% victorias</div></div><strong>${p.wins} ganadas</strong></div>`).join('');dialog('Ranking histórico',rows||'<p>El ranking aparecerá después de terminar la primera partida.</p>',[{label:'Cerrar'}])}$('rankingBtn').onclick=rankingDialog;function settingsDialog(){dialog('Ajustes',`<div class="field"><label>Tema</label><select id="theme"><option value="green">Verde billar</option><option value="gold">Negro y dorado</option><option value="blue">Azul nocturno</option></select></div><label class="listrow"><span>Sonido discreto</span><input id="sound" type="checkbox"></label><p class="muted">El guardado es automático. La pantalla puede mantenerse encendida mientras el navegador admita esta función.</p><div class="listrow"><span>Nueva partida (mantener victorias)</span><button id="newRound">Iniciar</button></div><div class="listrow"><span>Nueva sesión (reiniciar victorias)</span><button id="newSession">Iniciar</button></div><div class="listrow"><span>Borrar historial y ranking</span><button id="eraseHistory">Borrar</button></div><div class="listrow"><span>Exportar copia de seguridad</span><button id="backup">Exportar</button></div><div class="listrow"><span>Importar copia de seguridad</span><input type="file" id="restore" accept="application/json,.json" style="max-width:160px"></div>`,[{label:'Cerrar'}]);$('theme').value=s.theme;$('sound').checked=s.sound;$('theme').onchange=e=>{s.theme=e.target.value;save();render()};$('sound').onchange=e=>{s.sound=e.target.checked;save()};$('newRound').onclick=()=>confirmAction('Nueva partida','Se borrarán las bolas de la partida actual, pero conservarás las victorias.',()=>{resetRound()});$('newSession').onclick=()=>confirmAction('Nueva sesión','Se reiniciarán los puntos y las victorias de esta sesión. El historial y ranking permanecerán.',()=>{s.balls=[];s.moves=[];s.wins={};s.active=0;s.round=1;s.sessionStarted=false;save();render()});$('eraseHistory').onclick=()=>confirmAction('Borrar historial','Se eliminarán definitivamente los resultados y el ranking histórico.',()=>{s.results=[];save();render()});$('backup').onclick=()=>{const blob=new Blob([JSON.stringify(s,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Billar-Score-respaldo.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('restore').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.version!==2||!Array.isArray(data.profiles)||!Array.isArray(data.selected)||!Array.isArray(data.results))throw Error('Formato no válido');confirmAction('Importar respaldo','Esto reemplazará todos los datos actuales de Billar Score.',()=>{s=data;save();render()})}catch{alert('El archivo no es un respaldo válido.')}}}$('settingsBtn').onclick=settingsDialog;
+
+.controls .next-ball {
+  display: flex;
+  align-items: center;
+  gap: clamp(7px, 1.5vw, 16px);
+  color: var(--text);
+  font-size: clamp(15px, 2.3vw, 28px);
+  font-weight: 850;
+}
+.controls .next-ball-frame {
+  padding: 5px 9px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface2);
+}
+.controls .next-ball .ball {
+  flex: none;
+  width: clamp(48px, 7.2vw, 86px);
+  margin: 0;
+}
+.controls .next-ball .ball span {
+  width: 66%;
+  height: 66%;
+  font-size: clamp(21px, 3.5vw, 43px);
+}
+.controls .ballbtn.next { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* Deja margen alrededor del tablero si el televisor recorta la entrada HDMI. */
+body[data-tv="on"][data-tv-margin="3"] { --tv-inset-x: 3vw; --tv-inset-y: min(3vh, 18px); }
+body[data-tv="on"][data-tv-margin="6"] { --tv-inset-x: 6vw; --tv-inset-y: min(6vh, 32px); }
+body[data-tv="on"]:is([data-tv-margin="3"], [data-tv-margin="6"]) .shell {
+  padding-left: max(var(--tv-inset-x), env(safe-area-inset-left));
+  padding-right: max(var(--tv-inset-x), env(safe-area-inset-right));
+  padding-top: calc(var(--tv-inset-y) + env(safe-area-inset-top));
+  padding-bottom: calc(var(--tv-inset-y) + env(safe-area-inset-bottom));
+}
+
+#fitToggle { display: none; }
+body[data-tv="on"] #fitToggle { display: inline-block; }
+#fitToggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+#screenFrame[data-fit="on"] {
+  height: var(--fit-height);
+  overflow: hidden;
+  overflow: clip;
+}
+#screenFrame[data-fit="on"] .shell {
+  transform: scale(var(--fit-scale, 1));
+  transform-origin: top center;
+}
+
+.match-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 20px;
+  margin: 0 0 12px;
+}
+.series-status { display: grid; gap: 3px; min-width: 0; }
+.series-status strong { color: var(--accent); font-size: clamp(17px, 2vw, 27px); }
+.series-status span { overflow-wrap: anywhere; }
+.clock-readout { display: grid; gap: 2px; }
+.clock-readout span { color: var(--muted); font-size: 12px; font-weight: 700; }
+.clock-readout time {
+  font-size: clamp(24px, 3.3vw, 48px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 850;
+  line-height: 1;
+}
+.dialog details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.dialog summary { cursor: pointer; font-weight: 750; }
+.dialog li { margin-bottom: 5px; }
+</style><meta name="description" content="Billar Score para iPad: jugadores, bolas, historial y ranking; archivo independiente."></head><body data-theme="green"><div id="screenFrame"><div class="shell" id="scoreShell"><header class="top"><div class="brand"><b>●</b> BILLAR SCORE</div><div class="top-actions"><button type="button" id="tvToggle" aria-pressed="false">Modo TV</button><button type="button" id="fitToggle" aria-pressed="false">Ajustar a pantalla</button><button id="playersBtn">Jugadores</button><button id="activityBtn">Lectura del juego</button><button id="settingsBtn">⚙ Ajustes</button></div></header><div class="layout"><section class="panel scoreboard"><div class="section-head"><h2>Marcador</h2><span class="pill" id="roundLabel">Partida 1</span></div><div class="match-status"><div class="series-status"><strong id="seriesGoal">Serie</strong><span id="seriesStanding"></span></div><div class="clock-readout"><span>Hora</span><time id="wallClock"></time></div></div><div class="active-card"><div><div class="muted">JUGADOR SELECCIONADO</div><div class="name" id="activeName"></div><div class="muted" id="activeWins"></div><div class="smallballs" id="activeBalls"></div></div><div style="text-align:right"><div class="bigscore" id="activeScore">0</div><div class="muted">PUNTOS</div></div></div><div class="players" id="players"></div></section><section class="panel controls"><div class="section-head"><h2>Bolas</h2><span class="hidden" id="remain"></span><div class="next-ball" role="status" aria-atomic="true"><span id="nextBallLabel">Siguiente bola</span><div class="next-ball-frame" id="nextBallFrame"><div class="ball" id="nextBall"><span id="nextBallNumber"></span></div></div></div><div class="stats"><div class="stat"><strong id="totalPoints">0</strong><small>de 120 puntos</small></div><div class="stat"><strong id="ballsLeft">15</strong><small>bolas restantes</small></div></div></div><div class="ballgrid" id="balls"></div><div class="actions"><button id="undo">↶ Deshacer</button><button class="primary" id="finish">Terminar juego</button></div><p class="notice">Cada bola vale su número. Solo se puede registrar una vez. Se guarda cada movimiento automáticamente.</p></section></div></div></div><div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="dialog"><h2 id="dialogTitle"></h2><div id="dialogBody"></div><div class="buttons" id="dialogButtons"></div></div></div><script>
+'use strict';const OLD='billar-score-v1',KEY='billar-score-ipad-v2';const TV_KEY='billar-score-tv';const MAX_PLAYERS=4;const $=id=>document.getElementById(id);const color=['#e9c22c','#2365bd','#c9363e','#7541a7','#ee822a','#278850','#8c432d','#181b20','#e9c22c','#2365bd','#c9363e','#7541a7','#ee822a','#278850','#8c432d'];const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);const defaults=()=>({version:2,profiles:Array.from({length:3},(_,i)=>({id:uid(),name:'Jugador '+(i+1)})),selected:[],active:0,balls:[],moves:[],wins:{},results:[],round:1,theme:'green',sound:true,sessionStarted:false});let s;try{s=JSON.parse(localStorage.getItem(KEY))||null}catch{}if(!s){s=defaults();s.selected=s.profiles.map(p=>p.id);try{const o=JSON.parse(localStorage.getItem(OLD)||'null');if(o){const n=Math.max(2,Math.min(4,Number(o.count)||3));s.profiles=Array.from({length:Math.max(n,4)},(_,i)=>({id:uid(),name:String(o.names?.[i]||'Jugador '+(i+1))}));s.selected=s.profiles.slice(0,n).map(p=>p.id);s.active=Math.min(n-1,Number(o.active)||0);s.wins=Object.fromEntries(s.profiles.map((p,i)=>[p.id,Number(o.wins?.[i])||0]));s.balls=(o.history||[]).filter(x=>x.n>=1&&x.n<=15).map(x=>({n:x.n,id:s.selected[x.player]||s.selected[0]}));s.moves=[...s.balls];s.sessionStarted=s.balls.length>0}}catch{}}function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{alert('No se pudo guardar. Comprueba el espacio disponible.')}}function profile(id){return s.profiles.find(p=>p.id===id)}function name(id){return profile(id)?.name||'Jugador'}function score(id){return s.balls.filter(b=>b.id===id).reduce((a,b)=>a+b.n,0)}function ballsOf(id){return s.balls.filter(b=>b.id===id).map(b=>b.n)}function current(){return s.selected[Math.min(s.active,s.selected.length-1)]}function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function mini(n){return `<span class="mini" style="--ball-color:${color[n-1]}" title="Bola ${n}">${n}</span>`}function render(){document.body.dataset.theme=s.theme;renderWallClock();renderSeries();const id=current();$('activeName').textContent=name(id);$('activeWins').textContent=(s.wins[id]||0)+' victorias en esta sesión';$('activeScore').textContent=score(id);$('activeBalls').innerHTML=ballsOf(id).map(mini).join('');$('roundLabel').textContent='Partida '+s.round;const ps=$('players');
+  ps.dataset.playerCount = String(s.selected.length);
+  ps.style.setProperty('--player-columns', Math.min(s.selected.length, MAX_PLAYERS));
+  ps.replaceChildren();s.selected.forEach((pid,i)=>{const b=document.createElement('button');b.className='player'+(i===s.active?' selected':'');b.setAttribute('aria-pressed',String(i===s.active));const wins=s.wins[pid]||0;b.innerHTML=`<span class="tv-turn" aria-hidden="true">EN TURNO</span><div class="pname">${esc(name(pid))}</div><div class="pmeta"><span class="pscore">${score(pid)}</span><span class="pill">${wins} victorias</span><span class="tv-wins">${wins} ${wins===1?"partida ganada":"partidas ganadas"}</span></div><div class="pballs">${ballsOf(pid).map(mini).join('')}</div>`;b.onclick=()=>{s.active=i;save();render()};ps.append(b)});const total=s.balls.reduce((a,b)=>a+b.n,0);$('totalPoints').textContent=total;$('ballsLeft').textContent=15-s.balls.length;$('remain').textContent=(15-s.balls.length)+'/15';const usedBalls = new Set(s.balls.map(ball => ball.n));
+  const nextBall = color.findIndex((_, index) => !usedBalls.has(index + 1)) + 1;
+  renderNextBall(nextBall);
+  const bs=$('balls');bs.replaceChildren();for(let n=1;n<=15;n++){const used=usedBalls.has(n),b=document.createElement('button');b.className='ballbtn'+(used?' used':n===nextBall?' next':'');b.setAttribute('aria-label','Bola '+n+(used?', registrada, tocar para quitar':', '+n+' puntos'));b.innerHTML=`<div class="ball ${n>8?'stripe':''}" style="--ball-color:${color[n-1]}"><span>${n}</span></div><small>${used?'Tocar para quitar':'+'+n+' pts'}</small>`;b.onclick=()=>{if(used){const i=s.balls.findIndex(x=>x.n===n);if(i>=0)s.balls.splice(i,1);s.moves=s.moves.filter(x=>x.n!==n);save();render();return;}const id=current();s.balls.push({n,id});s.moves.push({n,id});s.sessionStarted=true;save();tone();render()};bs.append(b)}$('undo').disabled=!s.moves.length;$('finish').disabled=!s.balls.length}
+function renderNextBall(number) {
+  const ball = $('nextBall');
+  $('nextBallLabel').textContent = number ? 'Siguiente bola' : 'Todas las bolas registradas';
+  $('nextBallNumber').textContent = number || '';
+  $('nextBallFrame').className = 'next-ball-frame' + (number ? '' : ' hidden');
+  ball.className = 'ball' + (number > 8 ? ' stripe' : '') + (number ? '' : ' hidden');
+  if (number) ball.style.setProperty('--ball-color', color[number - 1]);
+}
+let audio;function tone(){if(!s.sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.setValueAtTime(480,audio.currentTime);osc.frequency.exponentialRampToValueAtTime(190,audio.currentTime+.075);gain.gain.setValueAtTime(.06,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.1);osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.1)}catch{}}function dialog(title,html,buttons){$('dialogTitle').textContent=title;$('dialogBody').innerHTML=html;$('dialogButtons').replaceChildren();buttons.forEach(x=>{const b=document.createElement('button');b.textContent=x.label;if(x.primary)b.className='primary';b.onclick=()=>{if(x.action)x.action();if(!x.keep)closeDialog()};$('dialogButtons').append(b)});$('overlay').classList.add('show')}function closeDialog(){$('overlay').classList.remove('show')}function confirmAction(title,msg,fn){dialog(title,`<p>${esc(msg)}</p>`,[{label:'Cancelar'},{label:'Confirmar',primary:true,action:fn}])}function resetRound(){s.balls=[];s.moves=[];s.active=0;s.round++;save();render()}$('undo').onclick=()=>{const x=s.moves.pop();if(!x)return;const idx=s.balls.findLastIndex(b=>b.n===x.n&&b.id===x.id);if(idx>=0)s.balls.splice(idx,1);save();render()};$('finish').onclick=()=>{const scores=s.selected.map(id=>({id,points:score(id)}));const max=Math.max(...scores.map(x=>x.points));const winners=scores.filter(x=>x.points===max);const label=winners.length===1?`Ganador: ${name(winners[0].id)} con ${max} puntos.`:`Empate entre ${winners.map(x=>name(x.id)).join(', ')} con ${max} puntos. No se asignará victoria.`;confirmAction('Terminar partida',label+' ¿Guardar el resultado y comenzar otra?',()=>{if(winners.length===1)s.wins[winners[0].id]=(s.wins[winners[0].id]||0)+1;s.results.unshift({date:new Date().toISOString(),round:s.round,players:s.selected.map(id=>({id,name:name(id),points:score(id),balls:ballsOf(id)})),winner:winners.length===1?winners[0].id:null});resetRound()})};function playerDialog(){const rows=s.profiles.map(p=>`<div class="listrow"><label><input type="checkbox" class="pick" value="${p.id}" ${s.selected.includes(p.id)?'checked':''}> <span>${esc(p.name)}</span></label><button class="rename" data-id="${p.id}">Editar</button></div>`).join('');dialog('Jugadores',`<p>Selecciona entre 2 y 4 jugadores. Los perfiles se guardan en este iPad.</p><div id="profileRows">${rows}</div><div class="field"><label>Nuevo jugador</label><input id="newName" maxlength="35" placeholder="Nombre"></div><button id="addProfile">+ Guardar jugador</button>`,[{label:'Cerrar'},{label:'Aplicar selección',primary:true,keep:true,action:()=>{const ids=[...document.querySelectorAll('.pick:checked')].map(x=>x.value);if(ids.length<2||ids.length>MAX_PLAYERS){alert('Selecciona de 2 a 4 jugadores.');return}const apply=()=>{s.selected=ids;s.active=0;s.balls=[];s.moves=[];s.round=1;s.wins=Object.fromEntries(ids.map(id=>[id,0]));s.sessionStarted=false;save();closeDialog();render()};if(s.balls.length||s.results.length)confirmAction('Nueva sesión','Cambiar jugadores inicia una sesión nueva y reinicia las victorias. Las partidas terminadas se conservan.',apply);else apply()}}]);$('addProfile').onclick=()=>{const n=$('newName').value.trim();if(!n)return;if(s.profiles.length>=60){alert('Máximo 60 perfiles guardados.');return}s.profiles.push({id:uid(),name:n});save();playerDialog()};document.querySelectorAll('.rename').forEach(b=>b.onclick=()=>{const p=profile(b.dataset.id);const n=prompt('Nombre del jugador',p.name);if(n?.trim()){p.name=n.trim().slice(0,35);save();playerDialog();render()}})}$('playersBtn').onclick=playerDialog;const localTime = new Intl.DateTimeFormat('es-MX', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+
+function renderWallClock() {
+  const local = localTime.format(Date.now());
+  if ($('wallClock').textContent !== local) $('wallClock').textContent = local;
+}
+setInterval(renderWallClock, 1000);
+
+function currentStandings() {
+  return s.selected.map(id => ({id, name: name(id), points: score(id), balls: ballsOf(id), wins: s.wins[id] || 0}));
+}
+
+function seriesReading(players) {
+  const target = s.seriesTarget || 0;
+  const top = Math.max(0, ...players.map(player => player.wins));
+  const leaders = players.filter(player => player.wins === top);
+  const names = leaders.map(player => player.name).join(', ');
+  const goal = target ? 'Primero a ' + target : 'Serie';
+  let detail = 'Sin partidas ganadas';
+  if (top) {
+    const wins = top === 1 ? '1 victoria' : top + ' victorias';
+    if (target && top >= target) {
+      detail = leaders.length === 1 ? names + ' alcanzó la meta' : names + ' alcanzaron la meta';
+    } else if (leaders.length === 1) {
+      detail = names + ' lidera con ' + wins;
+    } else {
+      detail = 'Empate a ' + top + ' · ' + names;
+    }
+  }
+  return {goal, detail};
+}
+
+function renderSeries() {
+  const {goal, detail} = seriesReading(currentStandings());
+  $('seriesGoal').textContent = goal;
+  $('seriesStanding').textContent = detail;
+}
+
+function gameReading(players) {
+  const sorted = [...players].sort((a, b) => b.points - a.points);
+  const [first, second] = sorted;
+  if (!first?.points) return 'Aún no hay puntos registrados en esta partida.';
+  const leaders = sorted.filter(player => player.points === first.points);
+  if (leaders.length > 1) {
+    return leaders.map(player => player.name).join(', ') + ' empatan con ' + first.points + ' puntos.';
+  }
+  const gap = first.points - (second?.points || 0);
+  const remaining = 120 - players.reduce((sum, player) => sum + player.points, 0);
+  const lead = first.name + ' va adelante por ' + gap + (gap === 1 ? ' punto.' : ' puntos.');
+  if (!remaining) return lead;
+  if (gap > remaining) return lead + ' La ventaja supera los puntos que quedan en la mesa.';
+  return lead + ' Quedan ' + remaining + ' puntos en la mesa.';
+}
+
+function activityDialog() {
+  const players = currentStandings();
+  const {goal, detail} = seriesReading(players);
+  const moves = [...s.balls].reverse();
+  const latest = moves[0];
+  const streakEnd = latest ? moves.findIndex(move => move.id !== latest.id) : 0;
+  const streak = streakEnd < 0 ? moves.length : streakEnd;
+  const recent = streak > 1
+    ? '<p>' + esc(name(latest.id)) + ' lleva ' + streak + ' bolas seguidas registradas.</p>'
+    : '';
+  const standings = [...players].sort((a, b) => b.points - a.points)
+    .map(player => '<div class="listrow"><strong>' + esc(player.name)
+      + '</strong><span>' + player.points + ' pts · '
+      + player.balls.length + (player.balls.length === 1 ? ' bola' : ' bolas')
+      + ' · ' + player.wins + (player.wins === 1 ? ' victoria' : ' victorias') + '</span></div>').join('');
+  const plays = moves.map(move => '<li>' + esc(name(move.id)) + ' · bola ' + move.n + '</li>').join('');
+  const rounds = s.results.slice(0, 100).map(round => {
+    const winner = round.players.find(player => player.id === round.winner);
+    const date = new Date(round.date).toLocaleDateString('es-MX');
+    const points = round.players.map(player => esc(player.name) + ' ' + player.points + ' pts').join(' · ');
+    return '<div class="listrow"><div><strong>Partida ' + round.round + ' · ' + date
+      + '</strong><div>' + (winner ? 'Ganó ' + esc(winner.name) : 'Empate') + '</div>'
+      + '<div class="muted">' + points + '</div></div></div>';
+  }).join('');
+  dialog('Lectura del juego',
+    '<h3>Partida ' + s.round + '</h3><p>' + esc(gameReading(players)) + '</p>' + recent + standings
+    + '<h3>' + esc(goal) + '</h3><p>' + esc(detail) + '</p>'
+    + (plays ? '<details><summary>Jugadas registradas</summary><ol reversed>' + plays + '</ol></details>' : '')
+    + (rounds ? '<details><summary>Partidas terminadas</summary>' + rounds + '</details>' : ''),
+    [{label: 'Cerrar'}]);
+}
+$('activityBtn').onclick = activityDialog;
+function settingsDialog(){dialog('Ajustes',`<div class="field"><label>Tema</label><select id="theme"><option value="green">Verde billar</option><option value="gold">Negro y dorado</option><option value="blue">Azul nocturno</option></select></div><div class="field"><label for="tvMargin">Margen del modo TV</label><select id="tvMargin"><option value="0">Normal</option><option value="3">Medio (3 %)</option><option value="6">Amplio (6 %)</option></select></div><div class="field"><label for="seriesTarget">Victorias para ganar la serie</label><input id="seriesTarget" type="number" min="0" max="99" step="1" inputmode="numeric" aria-describedby="seriesHelp"><small class="muted" id="seriesHelp">Por ejemplo 3 o 5. Usa 0 para jugar sin meta.</small></div><label class="listrow"><span>Sonido discreto</span><input id="sound" type="checkbox"></label><p class="muted">El guardado es automático. La pantalla puede mantenerse encendida mientras el navegador admita esta función.</p><div class="listrow"><span>Nueva partida (mantener victorias)</span><button id="newRound">Iniciar</button></div><div class="listrow"><span>Nueva sesión (reiniciar victorias)</span><button id="newSession">Iniciar</button></div><div class="listrow"><span>Borrar partidas terminadas</span><button id="eraseHistory">Borrar</button></div><div class="listrow"><span>Exportar copia de seguridad</span><button id="backup">Exportar</button></div><div class="listrow"><span>Importar copia de seguridad</span><input type="file" id="restore" accept="application/json,.json" style="max-width:160px"></div>`,[{label:'Cerrar'}]);$('tvMargin').value = tvMargin;
+$('tvMargin').onchange = event => setTvMargin(event.target.value);
+$('seriesTarget').value=s.seriesTarget||0;$('seriesTarget').onchange=e=>{const input=e.target;const target=Number(input.value);if(target<0||target>99||!Number.isInteger(target)){input.value=s.seriesTarget||0;return}input.value=target;s.seriesTarget=target;save();renderSeries()};$('theme').value=s.theme;$('sound').checked=s.sound;$('theme').onchange=e=>{s.theme=e.target.value;save();render()};$('sound').onchange=e=>{s.sound=e.target.checked;save()};$('newRound').onclick=()=>confirmAction('Nueva partida','Se borrarán las bolas de la partida actual, pero conservarás las victorias.',()=>{resetRound()});$('newSession').onclick=()=>confirmAction('Nueva sesión','Se reiniciarán los puntos y las victorias de esta sesión. Las partidas terminadas se conservan.',()=>{s.balls=[];s.moves=[];s.wins={};s.active=0;s.round=1;s.sessionStarted=false;save();render()});$('eraseHistory').onclick=()=>confirmAction('Borrar historial','Se eliminarán definitivamente las partidas terminadas.',()=>{s.results=[];save();render()});$('backup').onclick=()=>{const blob=new Blob([JSON.stringify(s,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Billar-Score-respaldo.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('restore').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.version!==2||!Array.isArray(data.profiles)||!Array.isArray(data.selected)||!Array.isArray(data.results))throw Error('Formato no válido');confirmAction('Importar respaldo','Esto reemplazará todos los datos actuales de Billar Score.',()=>{s=data;save();render()})}catch{alert('El archivo no es un respaldo válido.')}}}$('settingsBtn').onclick=settingsDialog;
 // La preferencia de pantalla se guarda aparte de los datos y respaldos.
+const TV_MARGIN_KEY = 'billar-score-tv-margin';
+const TV_FIT_KEY = 'billar-score-tv-fit';
 let tvMode = false;
-try { tvMode = localStorage.getItem(TV_KEY) === 'on'; } catch {}
+let tvFit = false;
+let tvMargin = '0';
+function setTvMargin(value) {
+  tvMargin = value === '3' || value === '6' ? value : '0';
+  document.body.dataset.tvMargin = tvMargin;
+  try { localStorage.setItem(TV_MARGIN_KEY, tvMargin); } catch {}
+}
+try {
+  tvMode = localStorage.getItem(TV_KEY) === 'on';
+  setTvMargin(localStorage.getItem(TV_MARGIN_KEY));
+  tvFit = localStorage.getItem(TV_FIT_KEY) === 'on';
+} catch {}
+function fitScoreboard() {
+  const frame = $('screenFrame');
+  const enabled = tvMode && tvFit;
+  frame.dataset.fit = enabled ? 'on' : 'off';
+  $('fitToggle').setAttribute('aria-pressed', String(enabled));
+  if (!enabled) return;
+
+  const shell = $('scoreShell');
+  const viewport = window.visualViewport;
+  const availableHeight = viewport && viewport.scale === 1
+    ? viewport.height
+    : document.documentElement.clientHeight;
+  const scale = Math.min(1, availableHeight / Math.max(1, shell.offsetHeight));
+  frame.style.setProperty('--fit-scale', scale);
+  frame.style.setProperty('--fit-height', Math.ceil(shell.offsetHeight * scale) + 'px');
+}
 function updateTvMode() {
   document.body.dataset.tv = tvMode ? 'on' : 'off';
   $('tvToggle').setAttribute('aria-pressed', String(tvMode));
+  fitScoreboard();
 }
 $('tvToggle').onclick = () => {
   tvMode = !tvMode;
   updateTvMode();
   try { localStorage.setItem(TV_KEY, tvMode ? 'on' : 'off'); } catch {}
 };
+$('fitToggle').onclick = () => {
+  tvFit = !tvFit;
+  fitScoreboard();
+  try { localStorage.setItem(TV_FIT_KEY, tvFit ? 'on' : 'off'); } catch {}
+};
+window.addEventListener('resize', fitScoreboard);
+window.visualViewport?.addEventListener('resize', fitScoreboard);
+if (typeof ResizeObserver !== 'undefined') {
+  const fitObserver = new ResizeObserver(fitScoreboard);
+  fitObserver.observe($('scoreShell'));
+}
 updateTvMode();
 
 let wake=null;async function wakeLock(){try{if('wakeLock'in navigator&&!wake)wake=await navigator.wakeLock.request('screen')}catch{}}document.addEventListener('visibilitychange',()=>{if(!document.hidden)wakeLock()});document.addEventListener('pointerdown',()=>wakeLock(),{once:true});if('serviceWorker'in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});render();if(s.sessionStarted&&s.balls.length){dialog('Partida sin terminar',`<p>Hay una partida guardada con ${s.balls.length} bolas registradas. ¿Quieres continuar donde te quedaste?</p>`,[{label:'Nueva partida',action:()=>{resetRound()}},{label:'Continuar',primary:true}])}
