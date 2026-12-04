@@ -176,8 +176,6 @@ body[data-tv="on"]:is([data-tv-margin="3"], [data-tv-margin="6"]) .shell {
   padding-bottom: calc(var(--tv-inset-y) + env(safe-area-inset-bottom));
 }
 
-#fitToggle { display: none; }
-body[data-tv="on"] #fitToggle { display: inline-block; }
 #fitToggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 #screenFrame[data-fit="on"] {
   height: var(--fit-height);
@@ -334,7 +332,7 @@ try {
 } catch {}
 function fitScoreboard() {
   const frame = $('screenFrame');
-  const enabled = tvMode && tvFit;
+  const enabled = tvFit;
   frame.dataset.fit = enabled ? 'on' : 'off';
   $('fitToggle').setAttribute('aria-pressed', String(enabled));
   if (!enabled) return;
